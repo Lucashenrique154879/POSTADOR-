@@ -1,0 +1,6 @@
+{
+  "name": "Lumina - Agendador de Posts",
+  "description": "Plataforma SaaS moderna para agendamento inteligente, programação em massa e gestão de publicações em redes sociais.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
