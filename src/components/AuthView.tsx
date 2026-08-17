@@ -91,6 +91,15 @@ export const AuthView: React.FC<AuthViewProps> = ({
     }
   };
 
+  const handleSocialLogin = async (provider: 'google' | 'facebook') => {
+    setErrorMessage(null);
+    setInfoMessage(null);
+    const { error } = await authService.signInWithOAuth(provider);
+    if (error) {
+      setErrorMessage(error);
+    }
+  };
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/70 backdrop-blur-md animate-in fade-in duration-200">
       <div className="bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-slate-100 grid grid-cols-1 md:grid-cols-2 relative">
@@ -344,27 +353,20 @@ export const AuthView: React.FC<AuthViewProps> = ({
                 Ou continue com
               </span>
 
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
-                  onClick={() => handleSubmit({ preventDefault: () => {} } as any)}
+                  onClick={() => handleSocialLogin('google')}
                   className="py-2 px-3 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors flex items-center justify-center gap-1.5"
                 >
                   <span className="text-rose-500 font-bold">G</span> Google
                 </button>
                 <button
                   type="button"
-                  onClick={() => handleSubmit({ preventDefault: () => {} } as any)}
+                  onClick={() => handleSocialLogin('facebook')}
                   className="py-2 px-3 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors flex items-center justify-center gap-1.5"
                 >
                   <span className="text-blue-600 font-bold">f</span> Facebook
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSubmit({ preventDefault: () => {} } as any)}
-                  className="py-2 px-3 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors flex items-center justify-center gap-1.5"
-                >
-                  <span className="text-purple-600 font-bold">IG</span> Insta
                 </button>
               </div>
             </div>

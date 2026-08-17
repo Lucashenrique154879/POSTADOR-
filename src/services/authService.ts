@@ -136,6 +136,24 @@ export const authService = {
   },
 
   /**
+   * Autentica com provedor OAuth (Google/Facebook via Supabase Auth)
+   */
+  async signInWithOAuth(provider: 'google' | 'facebook'): Promise<{ error: string | null }> {
+    const supabase = getSupabaseClient();
+    if (!supabase) return { error: 'Supabase não configurado.' };
+
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider,
+        options: { redirectTo: window.location.origin },
+      });
+      return { error: error ? error.message : null };
+    } catch (err: any) {
+      return { error: err?.message || 'Erro ao conectar com o provedor' };
+    }
+  },
+
+  /**
    * Envia e-mail para redefinição de senha
    */
   async resetPassword(email: string): Promise<{ error: string | null }> {
