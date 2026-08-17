@@ -11,7 +11,10 @@ import {
   Camera,
   Trash2,
   Database,
-  RefreshCw
+  RefreshCw,
+  FileText,
+  Scale,
+  Eraser
 } from 'lucide-react';
 import { UserProfile } from '../types';
 import { 
@@ -561,6 +564,46 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           </button>
         </div>
       </form>
+
+      {/* Documentos Legais */}
+      <div className="bg-slate-50/80 rounded-3xl p-6 border border-slate-200/80 space-y-3 mt-8">
+        <div className="flex items-center gap-2 text-slate-800 font-bold text-sm">
+          <Scale className="w-4 h-4 text-slate-600" />
+          <span>Documentos Legais</span>
+        </div>
+        <p className="text-xs text-slate-500 leading-relaxed">
+          Consulte as políticas da plataforma em conformidade com a LGPD e as diretrizes das plataformas Meta.
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <a
+            href="/privacidade.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white border border-slate-200 hover:border-indigo-400 text-slate-700 font-bold text-xs rounded-xl transition-colors"
+          >
+            <FileText className="w-3.5 h-3.5 text-indigo-600" />
+            Política de Privacidade
+          </a>
+          <a
+            href="/termos.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white border border-slate-200 hover:border-indigo-400 text-slate-700 font-bold text-xs rounded-xl transition-colors"
+          >
+            <FileText className="w-3.5 h-3.5 text-indigo-600" />
+            Termos de Uso
+          </a>
+          <a
+            href="/exclusao-de-dados.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white border border-slate-200 hover:border-rose-400 text-slate-700 font-bold text-xs rounded-xl transition-colors"
+          >
+            <Eraser className="w-3.5 h-3.5 text-rose-600" />
+            Exclusão de Dados
+          </a>
+        </div>
+      </div>
 
       {/* Danger Zone */}
       <div className="bg-rose-50/40 rounded-3xl p-6 border border-rose-200/80 space-y-3 mt-8">
